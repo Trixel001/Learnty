@@ -1,27 +1,259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Learnty - Play to Learn</title>
+
+    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <title>Learnty - Play to Learn</title>
     <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --bg-glass: rgba(15, 23, 42, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent: #0d9488;
+            --accent-glow: rgba(13, 148, 136, 0.4);
+            --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+            --input-bg: rgba(30, 41, 59, 0.5);
+        }
+
+        body.light-mode {
+            --bg-primary: #f0f9ff;
+            /* Very subtle cool white */
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --bg-glass: rgba(255, 255, 255, 0.9);
+            --text-primary: #0f172a;
+            /* Dark Slate */
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-color: rgba(13, 148, 136, 0.15);
+            /* Subtle Teal Border */
+            --accent: #0f766e;
+            /* Slightly darker teal for contrast on white */
+            --accent-glow: rgba(13, 148, 136, 0.25);
+            --shadow-card: 0 10px 30px -5px rgba(13, 148, 136, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.8);
+        }
+
         body {
-            margin: 0;
-            background-color: #0f172a;
-            overflow: hidden; /* Prevent body scroll, let routes handle it */
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-y: auto;
+            overscroll-behavior: none;
+        }
+
+        /* Utility Classes using Variables */
+        .bg-theme-primary {
+            background-color: var(--bg-primary);
+        }
+
+        .bg-theme-secondary {
+            background-color: var(--bg-secondary);
+        }
+
+        .bg-theme-card {
+            background-color: var(--bg-card);
+        }
+
+        .bg-theme-glass {
+            background-color: var(--bg-glass);
+        }
+
+        .text-theme-primary {
+            color: var(--text-primary);
+        }
+
+        .text-theme-secondary {
+            color: var(--text-secondary);
+        }
+
+        .border-theme {
+            border-color: var(--border-color);
+        }
+
+        .shadow-theme {
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Global Utility for hiding scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(128, 128, 128, 0.1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* Animation Keyframes shared across app */
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-60px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-glow-red {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.8));
+            }
+        }
+
+        @keyframes glitch-jitter {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+                filter: brightness(1);
+            }
+
+            92% {
+                transform: translate(0, 0);
+                opacity: 1;
+                filter: brightness(1);
+            }
+
+            93% {
+                transform: translate(-2px, 1px);
+                opacity: 0.8;
+                filter: brightness(1.2) hue-rotate(90deg);
+            }
+
+            94% {
+                transform: translate(2px, -1px);
+                opacity: 0.9;
+                filter: brightness(0.8);
+            }
+
+            95% {
+                transform: translate(-1px, -2px);
+                opacity: 1;
+                filter: brightness(1.1);
+            }
+
+            96% {
+                transform: translate(0, 0);
+                opacity: 1;
+                filter: brightness(1);
+            }
+
+            100% {
+                transform: translate(0, 0);
+                opacity: 1;
+                filter: brightness(1);
+            }
+        }
+
+        @keyframes pixel-float {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            50% {
+                transform: translate(10px, -15px) scale(0.8);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(25px, -40px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slide-up {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
-  </head>
-  <body>
+</head>
+
+<body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <script type="module" src="./index.tsx"></script>
+</body>
+
 </html>

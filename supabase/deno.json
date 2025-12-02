@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "strict": true,
+        "lib": [
+            "deno",
+            "deno.ns"
+        ],
+        "module": "esnext",
+        "target": "es2022",
+        "moduleResolution": "bundler",
+        "allowImportingTsExtensions": true
+    },
+    "imports": {
+        "@google/generative-ai": "npm:@google/generative-ai@^0.11.4"
+    }
+}
