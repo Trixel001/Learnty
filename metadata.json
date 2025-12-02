@@ -1,0 +1,7 @@
+{
+  "name": "Learnty",
+  "description": "A gamified learning platform that turns topics into interactive games and quizzes.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
